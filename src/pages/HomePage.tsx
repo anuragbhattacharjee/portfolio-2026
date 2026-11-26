@@ -22,11 +22,11 @@ function HomePage() {
       <header
         className="cp-home-hero"
         id="home"
-        aria-label="Anurag Bhattacharjee, senior full-stack engineer"
+        aria-label="Anurag Bhattacharjee, full stack developer and software engineer"
       >
         <div>
           <div className="cp-kicker">
-            Senior full-stack software engineer · Canada{" "}
+            Full Stack Developer &amp; Software Engineer · Canada{" "}
             <span className="cp-canada-flag" aria-hidden="true">
               🇨🇦
             </span>

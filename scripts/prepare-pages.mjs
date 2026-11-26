@@ -42,7 +42,7 @@ function removeMeta(html, attribute, key) {
 }
 
 function routeImage(route) {
-  if (route.image === "site") return `${siteUrl}/og.png`;
+  if (route.image === "site") return `${siteUrl}/og-v2.png`;
   if (!route.imageSource) return undefined;
 
   const entry = manifest[route.imageSource];
@@ -58,7 +58,7 @@ function structuredData(route, canonicalUrl) {
     "@id": personId,
     name: "Anurag Bhattacharjee",
     url: `${siteUrl}/`,
-    jobTitle: "Senior Full Stack Software Engineer",
+    jobTitle: "Full Stack Developer & Software Engineer",
     address: { "@type": "PostalAddress", addressCountry: "CA" },
     knowsAbout: [
       "Python",
@@ -116,7 +116,7 @@ function structuredData(route, canonicalUrl) {
 function renderRoute(route) {
   const canonicalUrl = `${siteUrl}${route.path === "/" ? "/" : `${route.path}/`}`;
   const image = routeImage(route);
-  const imageAlt = route.imageAlt ?? "Anurag Bhattacharjee, Senior Full Stack Software Engineer";
+  const imageAlt = route.imageAlt ?? "Anurag Bhattacharjee, Full Stack Developer & Software Engineer";
   let html = template.replace(/<title>[^<]*<\/title>/i, `<title>${route.title}</title>`);
   html = html.replace(
     '<div id="root" class="cp-site"></div>',

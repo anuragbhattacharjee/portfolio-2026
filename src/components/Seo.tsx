@@ -59,7 +59,7 @@ function setCanonical(url: string) {
 
 function getRouteImage(route: SeoRoute) {
   if (route.image === "site") {
-    return `${siteUrl}/og.png`;
+    return `${siteUrl}/og-v2.png`;
   }
 
   if (route.kind === "project") {
@@ -81,7 +81,7 @@ function getStructuredData(route: SeoRoute, canonicalUrl: string) {
     "@id": personId,
     name: "Anurag Bhattacharjee",
     url: `${siteUrl}/`,
-    jobTitle: "Senior Full Stack Software Engineer",
+    jobTitle: "Full Stack Developer & Software Engineer",
     address: {
       "@type": "PostalAddress",
       addressCountry: "CA",
@@ -172,12 +172,12 @@ function Seo() {
     setMeta('meta[property="og:site_name"]', "content", "Anurag Bhattacharjee");
     setMeta('meta[property="og:locale"]', "content", "en_CA");
     setMeta('meta[property="og:image"]', "content", image);
-    setMeta('meta[property="og:image:alt"]', "content", image ? route.imageAlt ?? "Anurag Bhattacharjee, Senior Full Stack Software Engineer" : undefined);
+    setMeta('meta[property="og:image:alt"]', "content", image ? route.imageAlt ?? "Anurag Bhattacharjee, Full Stack Developer & Software Engineer" : undefined);
     setMeta('meta[name="twitter:card"]', "content", image ? "summary_large_image" : "summary");
     setMeta('meta[name="twitter:title"]', "content", route.title);
     setMeta('meta[name="twitter:description"]', "content", route.description);
     setMeta('meta[name="twitter:image"]', "content", image);
-    setMeta('meta[name="twitter:image:alt"]', "content", image ? route.imageAlt ?? "Anurag Bhattacharjee, Senior Full Stack Software Engineer" : undefined);
+    setMeta('meta[name="twitter:image:alt"]', "content", image ? route.imageAlt ?? "Anurag Bhattacharjee, Full Stack Developer & Software Engineer" : undefined);
 
     const structuredData = document.querySelector<HTMLScriptElement>(
       "#structured-data",
