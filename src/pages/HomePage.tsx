@@ -56,6 +56,8 @@ function HomePage() {
         </div>
       </header>
 
+      <Recommendations items={recommendations} />
+
       <section className="cp-experience" id="experiences" aria-labelledby="experience-title">
         <div className="cp-section-head">
           <h2 className="cp-section-title" id="experience-title">Professional Experience &amp; Leadership</h2>
@@ -88,8 +90,6 @@ function HomePage() {
           ))}
         </div>
       </section>
-
-      <Recommendations items={recommendations} />
 
       <section id="projects" aria-labelledby="selected-projects-title">
         <div className="cp-section-head">
