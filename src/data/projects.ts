@@ -13,7 +13,6 @@ export type Project = {
   title: string;
   description: string;
   technologies: string[];
-  demonstrates: string;
   image?: string;
   imageAlt?: string;
   githubUrl?: string;
@@ -38,8 +37,6 @@ export const projects: Project[] = [
     description:
       "A Q&A assistant I’m building so recruiters can ask about my work and follow citations to the relevant experience or project.",
     technologies: ["Python", "MCP", "FastAPI", "Amazon Bedrock"],
-    demonstrates:
-      "Building and testing a retrieval workflow that keeps answers tied to source material.",
     detail: {
       headline: "Answering questions about my work with sources recruiters can check.",
       role: "Designer and developer",
@@ -62,10 +59,8 @@ export const projects: Project[] = [
     kicker: "In development · Mobile app",
     title: "Mobile AI Guide",
     description:
-      "A mobile app that answers questions from curated material and links readers to the source passages behind each answer.",
+      "A mobile app in development that answers questions from curated material and links readers to the source passages.",
     technologies: ["React Native", "Expo", "TypeScript", "Node.js"],
-    demonstrates:
-      "Building a mobile app and API that let readers check the material behind an AI-generated answer.",
     detail: {
       headline: "A mobile guide that connects each answer to its source.",
       role: "Designer and developer",
@@ -90,8 +85,6 @@ export const projects: Project[] = [
     description:
       "An invite-only browser chat for two people. Messages are encrypted in the browser and expire after a set time.",
     technologies: ["Node.js", "Web Crypto", "AES-256-GCM", "Cloudflare Tunnel"],
-    demonstrates:
-      "Building a small chat application with browser-side encryption and a relay that keeps messages only as long as needed for delivery.",
     detail: {
       headline: "A temporary chat room for two people.",
       role: "Designer and developer",
@@ -110,17 +103,14 @@ export const projects: Project[] = [
   {
     slug: "legacy-modernization",
     category: "professional",
-    featured: true,
     kicker: "Execulink Telecom · Legacy systems",
-    title: "Contributed to the modernization of a 30 year old legacy telecom system.",
-    demonstrates:
-      "Understanding a large, interconnected system well enough to contribute to a gradual migration while keeping established telecom operations in view.",
+    title: "Legacy telecom modernization",
     description:
-      "Contributed to the early modernization of a 30-year-old Perl and MySQL platform that supports a telecom business end to end. The work included maintaining the existing system, helping shape a Django, React and MySQL foundation, migrating selected workflows, and sharing newer framework and Git practices with the team.",
-    technologies: ["Perl", "MySQL", "Python", "Django", "React", "Git"],
+      "Led the first phase of modernizing a 30-year-old Perl telecom CRM with Django and React.",
+    technologies: ["Perl", "Django", "React", "MySQL", "Python", "Git"],
     detail: {
       headline:
-        "Contributed to the modernization of a 30 year old legacy telecom system.",
+        "The first phase of modernizing a 30-year-old telecom CRM.",
       role: "Full Stack Software Engineer",
       scope: "Legacy system work, early modernization design, selected migrations and team training",
       context:
@@ -138,14 +128,11 @@ export const projects: Project[] = [
   {
     slug: "conversational-platform",
     category: "professional",
-    featured: true,
     kicker: "WebAble Digital · Marketplace and e-commerce support",
-    title: "NLU microservice for customer-support chatbots",
+    title: "Customer support NLU",
     description:
-      "A Flask service designed to help marketplace and e-commerce chatbots interpret common questions and automate parts of routine customer-support replies using language rules, curated datasets and lightweight statistical models.",
+      "Built a Flask service that used language rules and statistical models to help chatbots recognize common customer questions.",
     technologies: ["Python", "Flask", "TF-IDF", "NLTK", "MySQL"],
-    demonstrates:
-      "Taking on an unfamiliar NLP problem, learning from real user messages and building a practical multilingual baseline before my formal AI/ML research.",
     githubUrl:
       "https://github.com/anuragbhattacharjee/nlu-microservice",
     detail: {
@@ -174,8 +161,6 @@ export const projects: Project[] = [
     description:
       "A distraction-free music player that searches YouTube and plays audio without pulling the listener into an endless recommendation feed.",
     technologies: ["React", "JavaScript", "YouTube API"],
-    demonstrates:
-      "Identifying a personal productivity problem and turning it into a focused, purpose-built interface.",
     image: webpodImage,
     imageAlt: "WebPod music player search and playback interface",
     githubUrl: "https://github.com/anuragbhattacharjee/webpod",
@@ -204,8 +189,6 @@ export const projects: Project[] = [
     description:
       "A Discord bot that reads a message, detects sentiment, emotion and sarcasm, and replies with a suitable emoji.",
     technologies: ["Python", "Deep Learning", "NLP", "Discord"],
-    demonstrates:
-      "Turning a large language model experiment into a playful interaction that colleagues could actually use.",
     image: discordBotImage,
     imageAlt: "Discord conversation showing the NLP bot reacting with emoji",
     githubUrl:
@@ -235,8 +218,6 @@ export const projects: Project[] = [
     description:
       "A personal invitation with a wedding countdown, venue and timing details, the story of how we met, memorable dates and family photographs.",
     technologies: ["Web", "Responsive UI", "GitHub Pages"],
-    demonstrates:
-      "Using a small web experience to combine practical event information with warm, personal storytelling.",
     image: weddingImage,
     imageAlt: "SwarnAnurag wedding invitation website",
     githubUrl:
@@ -268,8 +249,6 @@ export const projects: Project[] = [
     description:
       "A reusable Flask structure created after maintaining an NLU microservice that had outgrown an ad-hoc project layout.",
     technologies: ["Python", "Flask", "Architecture"],
-    demonstrates:
-      "Extracting a repeatable engineering pattern from the maintainability problems encountered in a growing service.",
     image: flaskStructureImage,
     imageAlt: "Diagram of the Flask project structure",
     githubUrl: "https://github.com/anuragbhattacharjee/flask-structure",
@@ -298,8 +277,6 @@ export const projects: Project[] = [
     description:
       "A starter application with authentication and app screens, switch and stack navigation, reusable components, SafeAreaView and flex layouts.",
     technologies: ["React Native", "JavaScript", "Navigation"],
-    demonstrates:
-      "Packaging common mobile application patterns into a practical learning resource and reusable starting point.",
     image: reactNativeImage,
     imageAlt: "React Native starter application screens",
     githubUrl:
@@ -329,8 +306,6 @@ export const projects: Project[] = [
     description:
       "A Python project for translating a list of text into a selected language through Google’s translation API.",
     technologies: ["Python", "Flask", "Translation API"],
-    demonstrates:
-      "Wrapping a language service in a focused utility with a small, understandable surface area.",
     image: flaskTranslatorImage,
     imageAlt: "Flask translator interface",
     githubUrl: "https://github.com/anuragbhattacharjee/google_translator",

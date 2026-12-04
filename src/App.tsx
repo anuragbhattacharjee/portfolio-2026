@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Link, NavLink, Route, Routes, useLocation, useNavigationType } from "react-router-dom";
 
 import reactIcon from "./assets/icons/react.svg";
 import typescriptIcon from "./assets/icons/typescript.svg";
@@ -15,7 +15,15 @@ import "./App.css";
 
 function App() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
+  const navigationType = useNavigationType();
+  const shell = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    if (navigationType !== "POP" && !hash && shell.current) {
+      shell.current.scrollTop = 0;
+    }
+  }, [pathname, hash, navigationType]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -58,7 +66,7 @@ function App() {
             }
             to="/researches"
           >
-            AI/ML Researches
+            Research
           </NavLink>
           <NavLink
             className={({ isActive }) => isActive ? "cp-active" : undefined}
@@ -69,7 +77,7 @@ function App() {
           <a className="cp-resume" href="/Anurag_Bhattacharjee_Resume_2026.pdf" target="_blank" rel="noreferrer">Résumé</a>
         </div>
       </nav>
-      <div className="cp-shell">
+      <div className="cp-shell" ref={shell}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/projects" element={<ProjectsPage />} />

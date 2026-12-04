@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import fallbackBlogImage from "../assets/blogs/fallback.jpeg";
 import ProfileIcon from "../components/ProfileIcon";
-import ProjectCard from "../components/ProjectCard";
+import ProjectList from "../components/ProjectList";
 import Recommendations from "../components/Recommendations";
 import ResearchCard from "../components/ResearchCard";
 import { blogs } from "../data/blogs";
@@ -20,40 +20,32 @@ function HomePage() {
       <header
         className="cp-home-hero"
         id="home"
-        aria-label="Anurag Bhattacharjee, full stack developer and software engineer"
+        aria-label="Anurag Bhattacharjee, full-stack software engineer"
       >
         <div>
           <div className="cp-kicker">
-            Full Stack Developer &amp; Software Engineer · Canada{" "}
+            Anurag Bhattacharjee · Canada{" "}
             <span className="cp-canada-flag" aria-hidden="true">
               🇨🇦
             </span>
           </div>
           <h1 className="cp-display cp-home-title">
-            10+ years of professional experience, specialising
-            on <em>Python, React/TypeScript and applied AI.</em>
+            Building web applications and <em>applied AI tools.</em>
           </h1>
         </div>
         <div className="cp-home-side">
           <p className="cp-body">
-            For more than 10 years, I&apos;ve built enterprise applications,
-            internal platforms and APIs across telecom, healthcare, banking and
-            digital commerce. My work includes six years with Python,
-            contributing to the incremental modernization of a decades-old
-            telecom platform, and helping create a C#/ASP.NET framework that
-            reduced dashboard development time by 60%. I also built a
-            multilingual NLU microservice to help marketplace and e-commerce
-            chatbots interpret common customer questions and automate parts of
-            routine support. My M.Sc. research produced BERT-KenMeSH, which
-            achieved 94% Precision@1, and led to continued work with NLP,
-            embeddings, vector search and RAG.
+            I&apos;m a full-stack software engineer with 10+ years across
+            software development, applied AI and machine learning research. I
+            specialize in Python, TypeScript and React. I&apos;ve led development
+            teams, owned production releases and modernized legacy applications.
+            For my master&apos;s thesis, I built BERT-KenMeSH, a biomedical
+            indexing model that achieved 94% Precision@1. I&apos;m open to
+            full-stack and applied AI engineering roles.
           </p>
           <div className="cp-home-actions">
-            <Link className="cp-text-link" to="/projects">
-              Explore projects ↘
-            </Link>
             <a
-              className="cp-mono"
+              className="cp-text-link"
               href="/Anurag_Bhattacharjee_Resume_2026.pdf"
               target="_blank"
               rel="noreferrer"
@@ -64,74 +56,49 @@ function HomePage() {
         </div>
       </header>
 
-      <section className="cp-connect" aria-labelledby="connect-title">
-        <div className="cp-connect-copy">
-          <div className="cp-kicker">Open To Work</div>
-          <h2 id="connect-title">Let&apos;s connect and discuss possibilities.</h2>
-          <p>
-            I&apos;m currently open to full-time software engineering roles,
-            business ideas and creative ventures.
-          </p>
-        </div>
-        <div className="cp-connect-links" aria-label="Ways to connect">
-          {connectProfiles.map((profile) => {
-            const opensNewTab = profile.url.startsWith("http");
-
-            return (
-              <a
-                className="cp-connect-link"
-                key={profile.name}
-                href={profile.url}
-                target={opensNewTab ? "_blank" : undefined}
-                rel={opensNewTab ? "noreferrer" : undefined}
-                aria-label={"Connect with Anurag on " + profile.name}
-              >
-                <ProfileIcon icon={profile.icon} color={profile.color} />
-                <span>{profile.name}</span>
-              </a>
-            );
-          })}
-        </div>
-      </section>
-
-      <Recommendations items={recommendations} />
-
-      <div className="cp-section-head">
-        <h2 className="cp-section-title">Selected projects</h2>
-        <Link className="cp-mono" to="/projects">
-          All projects →
-        </Link>
-      </div>
-
-      <section
-        className="cp-project-grid"
-        id="projects"
-        aria-label="Selected projects"
-      >
-        {selectedProjects.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
-        ))}
-      </section>
-
-      <section className="cp-experience" id="experiences">
+      <section className="cp-experience" id="experiences" aria-labelledby="experience-title">
         <div className="cp-section-head">
-          <h2 className="cp-section-title">Professional experience</h2>
+          <h2 className="cp-section-title" id="experience-title">Professional Experience &amp; Leadership</h2>
         </div>
 
         <div className="cp-experience-list">
           {experiences.map((item) => (
             <article className="cp-experience-row" key={item.company}>
-              <span className="cp-mono">{item.period}</span>
-
               <div>
                 <h3>{item.company}</h3>
-                <p className="cp-experience-role">{item.role}</p>
+                {item.roles.map((role) => (
+                  <p className="cp-experience-role" key={role.title}>
+                    <span>{role.title}</span>
+                    <span className="cp-mono">{role.period}</span>
+                  </p>
+                ))}
               </div>
 
-              <p className="cp-body">{item.summary}</p>
+              <div>
+                <ul className="cp-body cp-experience-highlights">
+                  {item.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                </ul>
+                {item.caseStudy && (
+                  <Link className="cp-text-link cp-experience-case-study" to={`/projects/${item.caseStudy.slug}`}>
+                    {item.caseStudy.label} ↗
+                  </Link>
+                )}
+              </div>
             </article>
           ))}
         </div>
+      </section>
+
+      <Recommendations items={recommendations} />
+
+      <section id="projects" aria-labelledby="selected-projects-title">
+        <div className="cp-section-head">
+          <h2 className="cp-section-title" id="selected-projects-title">Selected projects</h2>
+          <Link className="cp-mono" to="/projects">
+            All projects →
+          </Link>
+        </div>
+        <ProjectList projects={selectedProjects} />
       </section>
 
       <section id="research">
@@ -225,6 +192,29 @@ function HomePage() {
               <span aria-hidden="true">↗</span>
             </a>
           ))}
+        </div>
+      </section>
+
+      <section className="cp-connect" aria-labelledby="connect-title">
+        <h2 className="cp-section-title" id="connect-title">Let&apos;s connect</h2>
+        <div className="cp-connect-links" aria-label="Ways to connect">
+          {connectProfiles.map((profile) => {
+            const opensNewTab = profile.url.startsWith("http");
+
+            return (
+              <a
+                className="cp-connect-link"
+                key={profile.name}
+                href={profile.url}
+                target={opensNewTab ? "_blank" : undefined}
+                rel={opensNewTab ? "noreferrer" : undefined}
+                aria-label={"Connect with Anurag on " + profile.name}
+              >
+                <ProfileIcon icon={profile.icon} color={profile.color} />
+                <span>{profile.name}</span>
+              </a>
+            );
+          })}
         </div>
       </section>
     </>

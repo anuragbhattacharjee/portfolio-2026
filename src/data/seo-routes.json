@@ -2,7 +2,7 @@
   {
     "path": "/",
     "title": "Anurag Bhattacharjee | Full Stack Developer & Software Engineer",
-    "description": "Full stack developer and software engineer in Canada with 10+ years of experience across Python, Django, React, TypeScript, APIs, telecom systems and applied AI.",
+    "description": "Full-stack software engineer in Canada with 10+ years across software development, applied AI and machine learning research. Specializes in Python, TypeScript and React.",
     "kind": "profile",
     "image": "site"
   },
@@ -34,7 +34,7 @@
   {
     "path": "/projects/legacy-modernization",
     "title": "Legacy Telecom Modernization | Anurag Bhattacharjee",
-    "description": "A grounded case study of contributing to a gradual Django, React and MySQL modernization within a large 30-year-old Perl telecom platform.",
+    "description": "The first phase of modernizing a 30-year-old Perl telecom CRM with a modular Django backend and reusable React components.",
     "kind": "project"
   },
   {

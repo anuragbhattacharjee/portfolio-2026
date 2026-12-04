@@ -1,0 +1,51 @@
+.cp-research-card {
+  display: flex;
+  min-height: 210px;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 23px;
+  color: var(--cp-ink);
+  background: var(--cp-panel);
+  border-radius: var(--cp-radius);
+  transition: transform 180ms ease;
+  margin: 10px 0;
+}
+
+.cp-research-card:hover {
+  transform: translateY(-3px);
+}
+
+.cp-research-card h2 {
+  margin: 10px 0;
+  font: 500 26px / 1.05 "Newsreader", serif;
+  letter-spacing: -0.025em;
+}
+
+.cp-research-card p {
+  max-width: 500px;
+  margin: 0;
+  color: var(--cp-soft);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.cp-research-card footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+@media (max-width: 720px) {
+  .cp-research-card footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cp-research-card {
+    transition: none;
+  }
+}

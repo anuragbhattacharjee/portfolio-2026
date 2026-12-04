@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import type { Research } from "../data/researches";
-import "./ProjectCard.css";
+import "./ResearchCard.css";
 
 type ResearchCardProps = {
   research: Research;
@@ -9,7 +9,7 @@ type ResearchCardProps = {
 function ResearchCard({ research }: ResearchCardProps) {
   return (
     <Link
-      className="cp-project"
+      className="cp-research-card"
       to={`/research/${research.slug}`}
     >
       <div>
