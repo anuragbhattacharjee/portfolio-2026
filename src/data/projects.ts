@@ -8,6 +8,7 @@ import weddingImage from "../assets/projects/wedding-invitation.png";
 export type Project = {
   slug: string;
   category: "professional" | "personal";
+  featured?: boolean;
   kicker: string;
   title: string;
   description: string;
@@ -29,8 +30,87 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "ai-portfolio-assistant",
+    category: "personal",
+    featured: true,
+    kicker: "In development · AI and retrieval",
+    title: "AI Portfolio Assistant",
+    description:
+      "A Q&A assistant I’m building so recruiters can ask about my work and follow citations to the relevant experience or project.",
+    technologies: ["Python", "MCP", "FastAPI", "Amazon Bedrock"],
+    demonstrates:
+      "Building and testing a retrieval workflow that keeps answers tied to source material.",
+    detail: {
+      headline: "Answering questions about my work with sources recruiters can check.",
+      role: "Designer and developer",
+      scope: "Local retrieval testing and application design",
+      context:
+        "A recruiter might want to know where I used Python in production or how I approached a legacy migration. I’m building an assistant that can search the portfolio for relevant examples and cite the passages that support its answer.",
+      responsibilities: [
+        "Built a local Model Context Protocol (MCP) search server and client to retrieve passages with their source IDs.",
+        "Used simulated Amazon Bedrock responses to test how retrieved passages reach the model and how citations come back.",
+        "Designed a FastAPI pipeline that combines keyword and vector search, ranks the results and uses the best matches to answer with citations.",
+      ],
+      evidence:
+        "The server and client run locally, where I tested retrieval and citations with sample portfolio content. The assistant is still in development.",
+    },
+  },
+  {
+    slug: "mobile-ai-guide",
+    category: "personal",
+    featured: true,
+    kicker: "In development · Mobile app",
+    title: "Mobile AI Guide",
+    description:
+      "A mobile app that answers questions from curated material and links readers to the source passages behind each answer.",
+    technologies: ["React Native", "Expo", "TypeScript", "Node.js"],
+    demonstrates:
+      "Building a mobile app and API that let readers check the material behind an AI-generated answer.",
+    detail: {
+      headline: "A mobile guide that connects each answer to its source.",
+      role: "Designer and developer",
+      scope: "Mobile app and backend API",
+      context:
+        "I wanted users to be able to ask a question, read the answer and then go straight to the material it came from. The guide uses a curated collection so readers can see which passage supports the answer and read more in context.",
+      responsibilities: [
+        "Built the mobile app with React Native, Expo and TypeScript.",
+        "Built the Node.js API for the question and answer flow.",
+        "Designed the experience so users can open the original passages from an answer.",
+      ],
+      evidence:
+        "I’ve built the mobile app and API. The guide is still in development.",
+    },
+  },
+  {
+    slug: "room-chat",
+    category: "personal",
+    featured: true,
+    kicker: "Personal project · Browser chat",
+    title: "Room Chat",
+    description:
+      "An invite-only browser chat for two people. Messages are encrypted in the browser and expire after a set time.",
+    technologies: ["Node.js", "Web Crypto", "AES-256-GCM", "Cloudflare Tunnel"],
+    demonstrates:
+      "Building a small chat application with browser-side encryption and a relay that keeps messages only as long as needed for delivery.",
+    detail: {
+      headline: "A temporary chat room for two people.",
+      role: "Designer and developer",
+      scope: "Browser client, message relay and room lifecycle",
+      context:
+        "I built Room Chat for quick conversations. One person creates a room and shares an invitation. Both people can send messages until the room expires or someone closes it.",
+      responsibilities: [
+        "Used the browser’s Web Crypto API to encrypt messages with AES-256-GCM before sending them to the server.",
+        "Built a Node.js relay that queues encrypted messages in memory until the recipient acknowledges them or they expire.",
+        "Added a single guest seat, room and message timers, and a control to close the room for both participants.",
+      ],
+      evidence:
+        "The app runs locally. I documented how to use Cloudflare Tunnel for a temporary HTTPS session with a guest on another device.",
+    },
+  },
+  {
     slug: "legacy-modernization",
     category: "professional",
+    featured: true,
     kicker: "Execulink Telecom · Legacy systems",
     title: "Contributed to the modernization of a 30 year old legacy telecom system.",
     demonstrates:
@@ -41,7 +121,7 @@ export const projects: Project[] = [
     detail: {
       headline:
         "Contributed to the modernization of a 30 year old legacy telecom system.",
-      role: "Full Stack Developer",
+      role: "Full Stack Software Engineer",
       scope: "Legacy system work, early modernization design, selected migrations and team training",
       context:
         "Execulink's core platform was a 30-year-old Perl and MySQL system supporting the telecom business end to end—from customer profiles and billing to employee management, provisioning, scheduled processes and many other connected operations. Several colleagues had worked with the company and its systems for 20 to 30 years, bringing essential business and technical context. The task was to understand those dependencies and contribute to a gradual path forward, not to replace the platform in one project.",
@@ -58,6 +138,7 @@ export const projects: Project[] = [
   {
     slug: "conversational-platform",
     category: "professional",
+    featured: true,
     kicker: "WebAble Digital · Marketplace and e-commerce support",
     title: "NLU microservice for customer-support chatbots",
     description:

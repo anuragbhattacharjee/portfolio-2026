@@ -12,9 +12,7 @@ import { recommendations } from "../data/recommendations";
 import { researchItems } from "../data/researches";
 import "./HomePage.css";
 
-const professionalProjects = projects.filter(
-  (project) => project.category === "professional",
-);
+const selectedProjects = projects.filter((project) => project.featured);
 
 function HomePage() {
   return (
@@ -110,7 +108,7 @@ function HomePage() {
         id="projects"
         aria-label="Selected projects"
       >
-        {professionalProjects.map((project) => (
+        {selectedProjects.map((project) => (
           <ProjectCard key={project.slug} project={project} />
         ))}
       </section>
@@ -148,16 +146,6 @@ function HomePage() {
         {researchItems.slice(0, 2).map((research) => (
           <ResearchCard key={research.slug} research={research} />
         ))}
-      </section>
-
-      <section className="cp-currently-exploring">
-        <b>Currently exploring</b>
-        <p className="cp-body">
-          I&apos;m also working on a small agentic AI feature that I plan to
-          integrate into this portfolio: a chat experience where recruiters
-          can ask about my résumé, experience, projects and potential fit for a
-          role.
-        </p>
       </section>
 
       <section className="cp-blogs" id="blogs">

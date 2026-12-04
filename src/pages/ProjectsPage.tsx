@@ -83,16 +83,10 @@ function ProjectsPage() {
         className="cp-personal-projects"
         aria-labelledby="personal-projects-title"
       >
-        <div className="cp-section-head cp-section-head-with-copy">
-          <div>
-            <h2 className="cp-section-title" id="personal-projects-title">
-              Projects I built for myself
-            </h2>
-            <p className="cp-body">
-              Small ideas became useful tools, learning projects and stories I
-              could share. Every card links directly to its original source.
-            </p>
-          </div>
+        <div className="cp-section-head">
+          <h2 className="cp-section-title" id="personal-projects-title">
+            Independent projects
+          </h2>
           <a
             className="cp-mono"
             href="https://github.com/anuragbhattacharjee"

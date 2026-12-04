@@ -14,6 +14,24 @@
     "image": "site"
   },
   {
+    "path": "/projects/ai-portfolio-assistant",
+    "title": "AI Portfolio Assistant | Anurag Bhattacharjee",
+    "description": "A portfolio Q&A assistant in development that uses MCP and retrieval to connect answers to source passages.",
+    "kind": "project"
+  },
+  {
+    "path": "/projects/mobile-ai-guide",
+    "title": "Mobile AI Guide | Anurag Bhattacharjee",
+    "description": "A React Native and Node.js app in development that answers questions from curated material and links to the original passages.",
+    "kind": "project"
+  },
+  {
+    "path": "/projects/room-chat",
+    "title": "Room Chat | Anurag Bhattacharjee",
+    "description": "An invite-only browser chat for two people with encrypted messages, a Node.js relay and automatic expiry.",
+    "kind": "project"
+  },
+  {
     "path": "/projects/legacy-modernization",
     "title": "Legacy Telecom Modernization | Anurag Bhattacharjee",
     "description": "A grounded case study of contributing to a gradual Django, React and MySQL modernization within a large 30-year-old Perl telecom platform.",
