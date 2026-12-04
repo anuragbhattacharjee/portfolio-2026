@@ -20,17 +20,18 @@ function HomePage() {
       <header
         className="cp-home-hero"
         id="home"
-        aria-label="Anurag Bhattacharjee, full-stack software engineer"
+        aria-label="Anurag Bhattacharjee, full stack developer and software engineer"
       >
         <div>
           <div className="cp-kicker">
-            Anurag Bhattacharjee · Canada{" "}
+            Full Stack Developer &amp; Software Engineer · Canada{" "}
             <span className="cp-canada-flag" aria-hidden="true">
               🇨🇦
             </span>
           </div>
           <h1 className="cp-display cp-home-title">
-            Building web applications and <em>applied AI tools.</em>
+            10+ years of professional experience, specialising
+            on <em>Python, React/TypeScript and applied AI.</em>
           </h1>
         </div>
         <div className="cp-home-side">

@@ -185,6 +185,7 @@
 
 .cp-experience-list {
   border-top: 1px solid var(--cp-line);
+  border-bottom: 1px solid var(--cp-line);
 }
 
 .cp-experience-row {
