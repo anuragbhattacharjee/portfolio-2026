@@ -57,6 +57,36 @@ function HomePage() {
         </div>
       </header>
 
+      <section className="cp-connect" aria-labelledby="connect-title">
+        <div className="cp-connect-copy">
+          <div className="cp-kicker">Open To Work</div>
+          <h2 id="connect-title">Let&apos;s connect and discuss possibilities.</h2>
+          <p>
+            I&apos;m currently open to full-time software engineering roles,
+            business ideas and creative ventures.
+          </p>
+        </div>
+        <div className="cp-connect-links" aria-label="Ways to connect">
+          {connectProfiles.map((profile) => {
+            const opensNewTab = profile.url.startsWith("http");
+
+            return (
+              <a
+                className="cp-connect-link"
+                key={profile.name}
+                href={profile.url}
+                target={opensNewTab ? "_blank" : undefined}
+                rel={opensNewTab ? "noreferrer" : undefined}
+                aria-label={"Connect with Anurag on " + profile.name}
+              >
+                <ProfileIcon icon={profile.icon} color={profile.color} />
+                <span>{profile.name}</span>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+
       <Recommendations items={recommendations} />
 
       <section className="cp-experience" id="experiences" aria-labelledby="experience-title">
@@ -196,28 +226,6 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="cp-connect" aria-labelledby="connect-title">
-        <h2 className="cp-section-title" id="connect-title">Let&apos;s connect</h2>
-        <div className="cp-connect-links" aria-label="Ways to connect">
-          {connectProfiles.map((profile) => {
-            const opensNewTab = profile.url.startsWith("http");
-
-            return (
-              <a
-                className="cp-connect-link"
-                key={profile.name}
-                href={profile.url}
-                target={opensNewTab ? "_blank" : undefined}
-                rel={opensNewTab ? "noreferrer" : undefined}
-                aria-label={"Connect with Anurag on " + profile.name}
-              >
-                <ProfileIcon icon={profile.icon} color={profile.color} />
-                <span>{profile.name}</span>
-              </a>
-            );
-          })}
-        </div>
-      </section>
     </>
   );
 }
